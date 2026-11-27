@@ -1,0 +1,118 @@
+.panel {
+  padding: 24px;
+  border-radius: var(--radius-container);
+  background: var(--navy);
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    padding: 56px;
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 56px;
+  }
+}
+
+.body {
+  margin-top: 20px;
+  max-width: 54ch;
+  color: color-mix(in srgb, var(--white) 88%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.facts {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.factTitle {
+  color: var(--white);
+  font-size: 1.25rem;
+  font-stretch: 90%;
+  line-height: 1.2;
+}
+
+.factBody {
+  margin-top: 4px;
+  max-width: 48ch;
+  color: color-mix(in srgb, var(--white) 84%, transparent);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.cta {
+  margin-top: 32px;
+}
+
+.side {
+  display: grid;
+  gap: 32px;
+}
+
+.stepsTitle {
+  color: var(--white);
+  font-size: 1.25rem;
+  font-stretch: 90%;
+}
+
+.stepsList {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  counter-reset: step;
+}
+
+.stepsList li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.stepsList li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid color-mix(in srgb, var(--white) 45%, transparent);
+  border-radius: 50%;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.stepTitle {
+  display: block;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.stepBody {
+  margin-top: 2px;
+  color: color-mix(in srgb, var(--white) 84%, transparent);
+  font-size: 1rem;
+  line-height: 1.5;
+}

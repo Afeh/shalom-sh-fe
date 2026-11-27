@@ -1,0 +1,29 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.tight {
+  padding-block: calc(var(--section-pad) * 0.5);
+}
+
+.none {
+  padding-block: 0;
+}
+
+.white {
+  background: var(--white);
+}
+
+.mist {
+  background: var(--mist);
+}
+
+.navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.navy h2,
+.navy h3 {
+  color: var(--white);
+}

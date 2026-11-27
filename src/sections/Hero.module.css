@@ -1,0 +1,179 @@
+.hero {
+  overflow: clip;
+}
+
+.pad {
+  padding-block: 16px 48px;
+}
+
+@media (min-width: 640px) {
+  .pad {
+    padding-block: 40px 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pad {
+    padding-block: 56px 96px;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sub {
+  margin-top: 12px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 640px) {
+  .sub {
+    margin-top: 24px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.actions > * {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: auto;
+    margin-top: 24px;
+  }
+
+  .actions > * {
+    width: auto;
+  }
+}
+
+.address {
+  margin-top: 12px;
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.address a {
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+@media (min-width: 900px) {
+  .visual {
+    justify-content: flex-end;
+    margin-right: calc(-1 * var(--page-margin) - 24px);
+  }
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: -2%;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sky);
+  transform: translateX(-50%);
+}
+
+.circle {
+  position: relative;
+  z-index: 1;
+  width: 80vw;
+  max-width: 420px;
+}
+
+@media (min-width: 900px) {
+  .circle {
+    width: 520px;
+    max-width: none;
+  }
+}
+
+.cross {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  z-index: 2;
+}
+
+@media (min-width: 900px) {
+  .cross {
+    right: 2%;
+    bottom: 8%;
+  }
+}
+
+.chip {
+  position: absolute;
+  left: 0;
+  bottom: 10%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.chip:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ok);
+}

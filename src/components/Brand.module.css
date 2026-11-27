@@ -1,0 +1,91 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.roundel {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  color: var(--navy);
+}
+
+.header .roundel {
+  width: 44px;
+  height: 44px;
+}
+
+.footer .roundel {
+  width: 72px;
+  height: 72px;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.initials {
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.header .initials {
+  font-size: 0.6875rem;
+}
+
+.footer .initials {
+  font-size: 1.0625rem;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.header .wordmark {
+  font-size: 0.6875rem;
+}
+
+.footer .wordmark {
+  font-size: 1rem;
+}
+
+.line {
+  display: block;
+}
+
+.compactName {
+  display: inline;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+  font-stretch: 85%;
+}
+
+.full {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .header .full {
+    display: inline;
+  }
+
+  .header .compactName {
+    display: none;
+  }
+}
+
+.light .roundel,
+.light .wordmark {
+  color: var(--white);
+}
