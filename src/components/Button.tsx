@@ -18,7 +18,7 @@ type ButtonProps = {
   external?: boolean;
 };
 
-const variantClass: Record<Variant, string> = {
+const variantClass: Record<Variant, string | undefined> = {
   emergency: styles.emergency,
   primary: styles.primary,
   outline: styles.outline,

@@ -1,0 +1,19 @@
+.wrap {
+  margin-top: 12px;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--mist);
+}
+
+.note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}

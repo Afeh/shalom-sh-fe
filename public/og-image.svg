@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Shalom Specialist Hospital and Neurosurgical Center, Ibadan">
+  <rect width="1200" height="630" fill="#F2F6FB" />
+  <circle cx="112" cy="112" r="46" fill="none" stroke="#1B3A8C" stroke-width="3.5" />
+  <text x="112" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1B3A8C">SSH</text>
+  <text x="180" y="104" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#1A2A57">SHALOM SPECIALIST HOSPITAL</text>
+  <text x="180" y="128" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5" fill="#1A2A57">AND NEUROSURGICAL CENTER</text>
+  <text x="96" y="300" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#1A2A57">Specialist hospital care in Ibadan,</text>
+  <text x="96" y="376" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#1A2A57">including brain and spine surgery</text>
+  <rect x="96" y="440" width="120" height="4" rx="2" fill="#29B6D6" />
+  <text x="96" y="510" font-family="Arial, sans-serif" font-size="28" fill="#4A5878">Emergency care open 24 hours</text>
+  <text x="96" y="556" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1B3A8C">0803 385 8033</text>
+</svg>

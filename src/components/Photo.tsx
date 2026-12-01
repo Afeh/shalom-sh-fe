@@ -9,6 +9,8 @@ type PhotoProps = {
   shape?: 'circle' | 'rect';
   src?: string;
   srcSet?: string;
+  sizes?: string;
+  sources?: { type: string; srcSet: string; sizes?: string }[];
   priority?: boolean;
   className?: string;
 };
@@ -26,6 +28,8 @@ export function Photo({
   shape = 'rect',
   src,
   srcSet,
+  sizes,
+  sources,
   priority = false,
   className,
 }: PhotoProps) {
@@ -48,19 +52,33 @@ export function Photo({
     );
   }
 
+  const image = (
+    <img
+      className={styles.image}
+      src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+  );
+
   return (
     <div className={cx(styles.photo, shapeClass, className)} style={frameStyle}>
-      <img
-        className={styles.image}
-        src={src}
-        srcSet={srcSet}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
-        decoding="async"
-      />
+      {sources && sources.length > 0 ? (
+        <picture>
+          {sources.map((source) => (
+            <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={source.sizes} />
+          ))}
+          {image}
+        </picture>
+      ) : (
+        image
+      )}
     </div>
   );
 }

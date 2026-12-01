@@ -70,7 +70,7 @@ export function Services() {
             }
 
             return (
-              <article key={tile.id} className={styles.tile}>
+              <article key={tile.id} className={cx(styles.tile, tile.wide && styles.wide)}>
                 <span className={styles.chip} aria-hidden="true">
                   <Icon size={24} strokeWidth={1.75} />
                 </span>

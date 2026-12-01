@@ -15,9 +15,10 @@ export function Hero() {
       <div className={styles.pad}>
         <div className={cx('container', styles.grid)}>
           <div className={styles.copy}>
-            <h1 id="hero-title" tabIndex={-1}>
-              {site.hero.h1}
+            <h1 id="hero-title" className={styles.brandTitle} tabIndex={-1}>
+              {site.name}
             </h1>
+            <h2 className={styles.headline}>{site.hero.h1}</h2>
             <p className={styles.sub}>{site.hero.sub}</p>
 
             <div className={styles.actions}>
@@ -31,10 +32,10 @@ export function Hero() {
               </Button>
               <Button
                 variant="outline"
-                href="#contact"
+                href="#appointment"
                 onClick={(event) => {
                   event.preventDefault();
-                  scrollToSection('contact');
+                  scrollToSection('appointment');
                 }}
               >
                 {site.hero.secondaryCta}

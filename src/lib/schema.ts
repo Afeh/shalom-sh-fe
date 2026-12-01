@@ -27,7 +27,9 @@ export const appointmentSchema = z.object({
   consent: z.boolean().refine((value) => value === true, {
     message: 'Tick the box so we know we may contact you about this request.',
   }),
-  company: z.string().max(0),
+  // Honeypot: intentionally unconstrained so a filled field is handled in code,
+  // not shown to the visitor as a validation error.
+  company: z.string(),
 });
 
 export type AppointmentValues = z.infer<typeof appointmentSchema>;

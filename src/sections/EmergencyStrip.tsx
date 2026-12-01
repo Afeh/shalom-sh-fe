@@ -7,7 +7,7 @@ export function EmergencyStrip() {
   return (
     <Section id="emergency" tone="white" spacing="none" ariaLabel="Emergency contact">
       <div className="container">
-        <div className={styles.bar}>
+        <div className={`${styles.bar} on-navy`}>
           <div>
             <p className={styles.text}>{site.emergency.text}</p>
             <p className={styles.note}>{site.emergency.note}</p>

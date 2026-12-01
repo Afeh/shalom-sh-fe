@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Shalom Specialist Hospital">
+  <rect width="64" height="64" rx="32" fill="#1B3A8C" />
+  <path
+    d="M26 12h12v14h14v12H38v14H26V38H12V26h14z"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+</svg>

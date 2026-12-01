@@ -1,0 +1,109 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.control {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--field-border);
+  border-radius: var(--radius-field);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.control::placeholder {
+  color: var(--muted);
+}
+
+.control:focus-visible {
+  border-color: var(--navy);
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+textarea.control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.helper {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.checkField {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding-block: 4px;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--navy);
+  flex: none;
+}
+
+.checkLabel {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.checkExtra {
+  display: block;
+  margin-top: 2px;
+}
+
+.privacyButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

@@ -1,0 +1,61 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(84vh, 760px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-image);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgba(26, 42, 87, 0.55);
+}
+
+.inner {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  max-height: min(84vh, 760px);
+  overflow-y: auto;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    padding: 32px;
+  }
+}
+
+.title {
+  font-size: 1.75rem;
+  font-stretch: 88%;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.sectionTitle {
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sectionBody {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.closeRow {
+  position: sticky;
+  bottom: 0;
+  padding-top: 8px;
+  background: var(--white);
+}

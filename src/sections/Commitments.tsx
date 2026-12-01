@@ -5,7 +5,7 @@ import styles from './Commitments.module.css';
 
 export function Commitments() {
   return (
-    <Section id="commitments" tone="mist" labelledBy="commitments-title">
+    <Section id="commitments" tone="white" labelledBy="commitments-title">
       <div className="container">
         <SectionHeading level={2} id="commitments-title">
           {site.commitments.heading}

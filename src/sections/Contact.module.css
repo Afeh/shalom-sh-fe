@@ -1,0 +1,90 @@
+.grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 48px;
+  }
+}
+
+.details {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.detailIcon {
+  margin-top: 3px;
+  color: var(--teal-text);
+}
+
+.detailLabel {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.detailValue {
+  margin-top: 2px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.detailValueMuted {
+  color: var(--muted);
+}
+
+.detailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.phoneList {
+  display: grid;
+  gap: 0;
+  margin-top: 2px;
+}
+
+.formPanel {
+  scroll-margin-top: var(--anchor-offset);
+  padding: 24px;
+  border-radius: var(--radius-image);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+}
+
+@media (min-width: 640px) {
+  .formPanel {
+    padding: 40px;
+  }
+}
+
+.formHeading {
+  font-size: 1.5rem;
+  font-stretch: 90%;
+  line-height: 1.2;
+}
+
+.formHelper {
+  margin-top: 8px;
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}

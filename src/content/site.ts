@@ -3,6 +3,7 @@ export type Service = {
   name: string;
   description: string;
   featured?: boolean;
+  wide?: boolean;
   icon:
     | 'brain'
     | 'stethoscope'
@@ -83,7 +84,7 @@ export const site = {
 
   hero: {
     h1: 'Specialist hospital care in Ibadan, including brain and spine surgery',
-    sub: 'Shalom Specialist Hospital and Neurosurgical Center provides clinical, surgical and emergency care. Our emergency services are open 24 hours a day.',
+    sub: 'We provide clinical, surgical and emergency care. Our emergency services are open 24 hours a day.',
     primaryCta: 'Call emergency 0803 385 8033',
     secondaryCta: 'Request an appointment',
     statusChip: 'Emergency care open 24 hours',
@@ -138,18 +139,21 @@ export const site = {
         id: 'antenatal-childcare',
         name: 'Antenatal and childcare',
         description: 'Care for mothers during pregnancy and for children after birth.',
+        wide: true,
         icon: 'heartHandshake',
       },
       {
         id: 'laboratory',
         name: 'Laboratory services',
         description: "Tests and diagnostics that support your doctor's decisions.",
+        wide: true,
         icon: 'flask',
       },
       {
         id: 'minimally-invasive',
         name: 'Minimally invasive surgery',
         description: 'Operations through small cuts where suitable, which can mean a shorter recovery.',
+        wide: true,
         icon: 'microscope',
       },
     ] satisfies Service[],
@@ -157,15 +161,15 @@ export const site = {
 
   neurosurgery: {
     heading: 'Brain and spine surgery in Ibadan',
-    body: 'The Center is a private hospital offering standard neurosurgical services in Ibadan and the surrounding area. Neurosurgery works alongside our general, paediatric and orthopaedic surgeons and our laboratory, so your care is coordinated.',
+    body: 'The Center is a private hospital offering standard neurosurgical services in Ibadan and the surrounding area. Neurosurgery works alongside our general, paediatric and orthopaedic surgery so your care is coordinated.',
     facts: [
       {
-        title: 'Operating microscope',
-        body: 'Our theatre uses a surgical microscope for delicate brain and spine work.',
+        title: 'Specialist assessment',
+        body: 'A surgeon will assess your condition, explain the findings and discuss the next steps.',
       },
       {
-        title: 'Minimally invasive options',
-        body: 'Where your condition allows, surgeons can operate through smaller incisions.',
+        title: 'A plan for your needs',
+        body: 'Your recommended care is based on your diagnosis and individual assessment.',
       },
       {
         title: 'One coordinated team',
@@ -188,7 +192,7 @@ export const site = {
       },
     ] satisfies Step[],
     cta: 'Request a neurosurgery consultation',
-    photoDescription: 'Operating theatre with the surgical microscope in use',
+    photoDescription: 'Operating theatre prepared for neurosurgery',
   },
 
   commitments: {
@@ -278,6 +282,7 @@ export const site = {
     map: {
       button: 'Show map',
       loading: 'Loading map',
+      title: 'Map showing the hospital on Bodija-Ashi Road, Ibadan',
       note: 'The map loads only when you ask for it, to save data.',
     },
     form: {
@@ -300,6 +305,17 @@ export const site = {
       submit: 'Send request',
       sending: 'Sending…',
       requiredNote: 'Fields marked with an asterisk are required.',
+      summaryTitle: 'Check these details',
+      tooFast:
+        'The form was sent too quickly. Check your details and try again, or call 0803 385 8033.',
+      successTitle: 'Request sent. We will call you on {phone}.',
+      successUrgent: 'If this is urgent, call 0803 385 8033 now.',
+      fallbackTitle: 'We could not send your request.',
+      fallbackBody: 'Check your connection and try again, or call 0803 385 8033.',
+      whatsappFallback: 'Send these details on WhatsApp',
+      whatsappMessage: 'Hello, I would like to request an appointment.',
+      callNow: 'Call 0803 385 8033',
+      tryAgain: 'Try the form again',
     },
   },
 

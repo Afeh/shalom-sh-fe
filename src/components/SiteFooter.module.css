@@ -1,0 +1,135 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding-block: 64px 32px;
+  border-radius: var(--radius-container) var(--radius-container) 0 0;
+  background: var(--navy);
+  color: var(--white);
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding-block: 96px 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: 112px;
+  }
+}
+
+.top {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 64px;
+  }
+}
+
+.brandBlock {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  align-content: start;
+}
+
+.contact {
+  display: grid;
+  gap: 4px;
+  font-style: normal;
+}
+
+.contact p {
+  max-width: 42ch;
+  color: color-mix(in srgb, var(--white) 86%, transparent);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.contact a {
+  justify-self: start;
+  color: var(--white);
+  font-size: 1rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.navList {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.navLink {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.subsidiary {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--white) 22%, transparent);
+  color: color-mix(in srgb, var(--white) 86%, transparent);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 20px;
+  color: color-mix(in srgb, var(--white) 78%, transparent);
+  font-size: 0.875rem;
+}
+
+.privacyButton {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.disclaimer {
+  margin-top: 12px;
+  max-width: 52ch;
+  color: color-mix(in srgb, var(--white) 78%, transparent);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cross {
+  position: absolute;
+  right: -44px;
+  top: 24px;
+  opacity: 0.4;
+  pointer-events: none;
+}

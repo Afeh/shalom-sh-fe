@@ -37,6 +37,18 @@
   align-items: flex-start;
 }
 
+.brandTitle {
+  font-size: clamp(2.5rem, 1.65rem + 3.4vw, 4.5rem);
+  line-height: 1;
+}
+
+.headline {
+  max-width: 25ch;
+  margin-top: 16px;
+  font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2rem);
+  line-height: 1.15;
+}
+
 .sub {
   margin-top: 12px;
   max-width: 52ch;
