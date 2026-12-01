@@ -31,6 +31,12 @@
   }
 }
 
+/* Grid cell wrapping a tile: the reveal animation lives here so the tile's
+   own hover transitions never override it. */
+.cell {
+  display: grid;
+}
+
 .tile {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -38,8 +44,12 @@
   row-gap: 4px;
   align-items: start;
   padding: 20px;
+  height: 100%;
   border-radius: var(--radius-tile);
   background: var(--mist);
+  transition:
+    translate 320ms cubic-bezier(0.22, 0.68, 0.18, 1),
+    background-color 320ms ease;
 }
 
 @media (min-width: 640px) {
@@ -52,7 +62,7 @@
 }
 
 @media (min-width: 1024px) {
-  .tile {
+  .cell {
     grid-column: span 3;
   }
 }
@@ -66,6 +76,32 @@
   border-radius: 50%;
   background: var(--navy-tint);
   color: var(--navy);
+  transition: transform 320ms cubic-bezier(0.22, 0.68, 0.18, 1);
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    translate: 0 -4px;
+  }
+
+  .tile:hover .chip {
+    transform: rotate(-7deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .chip {
+    transition: none;
+  }
+
+  .tile:hover {
+    translate: none;
+  }
+
+  .tile:hover .chip {
+    transform: none;
+  }
 }
 
 .tileTitle {
@@ -96,17 +132,17 @@
 
 @media (min-width: 640px) {
   .featured {
-    grid-column: 1 / -1;
     padding: 32px;
   }
 
-  .emergency {
+  .featuredCell,
+  .emergencyCell {
     grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 1024px) {
-  .featured {
+  .featuredCell {
     grid-column: span 6;
     grid-row: span 2;
   }
@@ -144,7 +180,7 @@
 }
 
 @media (min-width: 1024px) {
-  .wide {
+  .wideCell {
     grid-column: span 4;
   }
 }
@@ -161,7 +197,7 @@
 }
 
 @media (min-width: 1024px) {
-  .emergency {
+  .emergencyCell {
     grid-column: 1 / -1;
   }
 }

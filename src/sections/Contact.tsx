@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { AppointmentForm } from '../components/AppointmentForm';
 import { MapEmbed } from '../components/MapEmbed';
 import { PhoneLink } from '../components/PhoneLink';
+import { Reveal } from '../components/Reveal';
 import { Section } from '../components/Section';
 import { SectionHeading } from '../components/SectionHeading';
 import { site } from '../content/site';
@@ -22,12 +23,14 @@ export function Contact({ preselect, onOpenPrivacy }: ContactProps) {
     <Section id="contact" tone="mist" labelledBy="contact-title">
       <div className={cx('container', styles.grid)}>
         <div>
-          <SectionHeading level={2} id="contact-title">
-            {site.contact.heading}
-          </SectionHeading>
+          <Reveal>
+            <SectionHeading level={2} id="contact-title">
+              {site.contact.heading}
+            </SectionHeading>
+          </Reveal>
 
           <ul className={styles.details}>
-            <li className={styles.detail}>
+            <Reveal as="li" className={styles.detail} delay={40}>
               <MapPin className={styles.detailIcon} size={24} strokeWidth={1.75} aria-hidden="true" />
               <div>
                 <p className={styles.detailLabel}>{details.addressLabel}</p>
@@ -44,9 +47,9 @@ export function Contact({ preselect, onOpenPrivacy }: ContactProps) {
                 </a>
                 <MapEmbed />
               </div>
-            </li>
+            </Reveal>
 
-            <li className={styles.detail}>
+            <Reveal as="li" className={styles.detail} delay={90}>
               <Phone className={styles.detailIcon} size={24} strokeWidth={1.75} aria-hidden="true" />
               <div>
                 <p className={styles.detailLabel}>{details.phonesLabel}</p>
@@ -56,9 +59,9 @@ export function Contact({ preselect, onOpenPrivacy }: ContactProps) {
                   ))}
                 </div>
               </div>
-            </li>
+            </Reveal>
 
-            <li className={styles.detail}>
+            <Reveal as="li" className={styles.detail} delay={140}>
               <MessageCircle
                 className={styles.detailIcon}
                 size={24}
@@ -77,9 +80,9 @@ export function Contact({ preselect, onOpenPrivacy }: ContactProps) {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
-            </li>
+            </Reveal>
 
-            <li className={styles.detail}>
+            <Reveal as="li" className={styles.detail} delay={190}>
               <Mail className={styles.detailIcon} size={24} strokeWidth={1.75} aria-hidden="true" />
               <div>
                 <p className={styles.detailLabel}>{details.emailLabel}</p>
@@ -87,25 +90,31 @@ export function Contact({ preselect, onOpenPrivacy }: ContactProps) {
                   {site.email}
                 </a>
               </div>
-            </li>
+            </Reveal>
 
-            <li className={styles.detail}>
+            <Reveal as="li" className={styles.detail} delay={240}>
               <Clock className={styles.detailIcon} size={24} strokeWidth={1.75} aria-hidden="true" />
               <div>
                 <p className={styles.detailLabel}>{details.hoursLabel}</p>
                 <p className={cx(styles.detailValue, styles.detailValueMuted)}>{details.hours}</p>
               </div>
-            </li>
+            </Reveal>
           </ul>
         </div>
 
-        <div className={styles.formPanel} id="appointment" aria-labelledby="appointment-title">
+        <Reveal
+          variant="right"
+          delay={120}
+          className={styles.formPanel}
+          id="appointment"
+          aria-labelledby="appointment-title"
+        >
           <h3 className={styles.formHeading} id="appointment-title" tabIndex={-1}>
             {site.contact.form.heading}
           </h3>
           <p className={styles.formHelper}>{site.contact.form.helper}</p>
           <AppointmentForm preselect={preselect} onOpenPrivacy={onOpenPrivacy} />
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

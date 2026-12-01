@@ -19,11 +19,15 @@
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease,
-    transform 120ms ease;
+    translate 160ms cubic-bezier(0.22, 0.68, 0.18, 1);
+}
+
+.button:hover {
+  translate: 0 -1px;
 }
 
 .button:active {
-  transform: translateY(1px);
+  translate: 0 1px;
 }
 
 .fullWidth {
@@ -74,9 +78,11 @@
   cursor: not-allowed;
 }
 
+.button:disabled:hover,
+.button[aria-disabled='true']:hover,
 .button:disabled:active,
 .button[aria-disabled='true']:active {
-  transform: none;
+  translate: none;
 }
 
 .icon {

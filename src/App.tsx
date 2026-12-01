@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MobileActionBar } from './components/MobileActionBar';
 import { PrivacyDialog } from './components/PrivacyDialog';
+import { ScrollProgress } from './components/ScrollProgress';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { site } from './content/site';
@@ -42,6 +43,8 @@ export default function App() {
 
   return (
     <>
+      <ScrollProgress />
+
       <a className="skip-link" href="#main">
         Skip to content
       </a>

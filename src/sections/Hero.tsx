@@ -4,12 +4,15 @@ import { OutlinedCross } from '../components/OutlinedCross';
 import { Photo } from '../components/Photo';
 import { Section } from '../components/Section';
 import { primaryPhone, site } from '../content/site';
+import { useParallax } from '../hooks/useParallax';
 import { track } from '../lib/analytics';
 import { cx } from '../lib/cx';
 import { mapsDirectionsUrl, scrollToSection } from '../lib/scroll';
 import styles from './Hero.module.css';
 
 export function Hero() {
+  const visualRef = useParallax<HTMLDivElement>(0.14);
+
   return (
     <Section id="top" tone="white" spacing="none" labelledBy="hero-title" className={styles.hero}>
       <div className={styles.pad}>
@@ -56,7 +59,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className={styles.visual}>
+          <div className={styles.visual} ref={visualRef}>
             <div className={styles.halo} aria-hidden="true" />
             <div className={styles.circle}>
               <Photo

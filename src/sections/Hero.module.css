@@ -127,7 +127,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--sky);
-  transform: translateX(-50%);
+  transform: translateX(-50%) translate3d(0, calc(var(--parallax, 0px) * 1.5), 0);
 }
 
 .circle {
@@ -135,6 +135,7 @@
   z-index: 1;
   width: 80vw;
   max-width: 420px;
+  translate: 0 calc(var(--parallax, 0px) * 0.55);
 }
 
 @media (min-width: 900px) {
@@ -149,6 +150,7 @@
   right: 0;
   bottom: 4%;
   z-index: 2;
+  translate: 0 calc(var(--parallax, 0px) * -0.4);
 }
 
 @media (min-width: 900px) {
@@ -163,6 +165,7 @@
   left: 0;
   bottom: 10%;
   z-index: 3;
+  translate: 0 calc(var(--parallax, 0px) * -0.2);
   display: inline-flex;
   align-items: center;
   gap: 8px;

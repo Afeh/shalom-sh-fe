@@ -1,3 +1,4 @@
+import { Reveal } from '../components/Reveal';
 import { Section } from '../components/Section';
 import { SectionHeading } from '../components/SectionHeading';
 import { site } from '../content/site';
@@ -9,21 +10,23 @@ export function Approach() {
     <Section id="approach" tone="white" labelledBy="approach-title">
       <div className={cx('container', styles.grid)}>
         <div>
-          <SectionHeading level={2} id="approach-title">
-            {site.approach.heading}
-          </SectionHeading>
+          <Reveal>
+            <SectionHeading level={2} id="approach-title">
+              {site.approach.heading}
+            </SectionHeading>
+          </Reveal>
 
           <ul className={styles.principles}>
-            {site.approach.principles.map((principle) => (
-              <li key={principle.title}>
+            {site.approach.principles.map((principle, index) => (
+              <Reveal as="li" key={principle.title} delay={index * 70}>
                 <h3 className={styles.principleTitle}>{principle.title}</h3>
                 <p className={styles.principleBody}>{principle.body}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
 
-        <div className={styles.panel}>
+        <Reveal variant="right" className={styles.panel}>
           <div>
             <h3 className={styles.panelTitle}>{site.approach.visionLabel}</h3>
             <p className={styles.panelBody}>{site.approach.vision}</p>
@@ -32,7 +35,7 @@ export function Approach() {
             <h3 className={styles.panelTitle}>{site.approach.missionLabel}</h3>
             <p className={styles.panelBody}>{site.approach.mission}</p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

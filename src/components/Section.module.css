@@ -2,6 +2,19 @@
   padding-block: var(--section-pad);
 }
 
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 900ms cubic-bezier(0.19, 1, 0.22, 1),
+    transform 900ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
 .tight {
   padding-block: calc(var(--section-pad) * 0.5);
 }
@@ -26,4 +39,12 @@
 .navy h2,
 .navy h3 {
   color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

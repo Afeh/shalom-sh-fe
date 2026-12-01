@@ -1,4 +1,5 @@
 import { PhoneLink } from '../components/PhoneLink';
+import { Reveal } from '../components/Reveal';
 import { Section } from '../components/Section';
 import { site } from '../content/site';
 import styles from './EmergencyStrip.module.css';
@@ -7,7 +8,7 @@ export function EmergencyStrip() {
   return (
     <Section id="emergency" tone="white" spacing="none" ariaLabel="Emergency contact">
       <div className="container">
-        <div className={`${styles.bar} on-navy`}>
+        <Reveal variant="zoom" className={`${styles.bar} on-navy`}>
           <div>
             <p className={styles.text}>{site.emergency.text}</p>
             <p className={styles.note}>{site.emergency.note}</p>
@@ -23,7 +24,7 @@ export function EmergencyStrip() {
               />
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

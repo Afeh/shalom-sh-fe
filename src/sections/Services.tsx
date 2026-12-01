@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { PhoneLink } from '../components/PhoneLink';
+import { Reveal } from '../components/Reveal';
 import { Section } from '../components/Section';
 import { SectionHeading } from '../components/SectionHeading';
 import { site, type Service } from '../content/site';
@@ -36,66 +37,83 @@ export function Services() {
   return (
     <Section id="services" tone="white" labelledBy="services-title">
       <div className="container">
-        <div className={styles.head}>
+        <Reveal className={styles.head}>
           <SectionHeading level={2} id="services-title">
             {site.services.heading}
           </SectionHeading>
           <p className={styles.intro}>{site.services.intro}</p>
-        </div>
+        </Reveal>
 
         <div className={styles.grid}>
-          {tiles.map((tile) => {
+          {tiles.map((tile, index) => {
             const Icon = ICONS[tile.icon];
 
             if (tile.featured) {
               return (
-                <article key={tile.id} className={cx(styles.tile, styles.featured)}>
-                  <span className={styles.chip} aria-hidden="true">
-                    <Icon size={24} strokeWidth={1.75} />
-                  </span>
-                  <h3 className={styles.featureTitle}>{tile.name}</h3>
-                  <p className={styles.desc}>{tile.description}</p>
-                  <a
-                    className={styles.featureLink}
-                    href="#neurosurgery"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      scrollToSection('neurosurgery');
-                    }}
-                  >
-                    {site.services.featureLink}
-                  </a>
-                </article>
+                <Reveal
+                  as="article"
+                  key={tile.id}
+                  variant="rise"
+                  className={styles.featuredCell}
+                >
+                  <div className={cx(styles.tile, styles.featured)}>
+                    <span className={styles.chip} aria-hidden="true">
+                      <Icon size={24} strokeWidth={1.75} />
+                    </span>
+                    <h3 className={styles.featureTitle}>{tile.name}</h3>
+                    <p className={styles.desc}>{tile.description}</p>
+                    <a
+                      className={styles.featureLink}
+                      href="#neurosurgery"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        scrollToSection('neurosurgery');
+                      }}
+                    >
+                      {site.services.featureLink}
+                    </a>
+                  </div>
+                </Reveal>
               );
             }
 
             return (
-              <article key={tile.id} className={cx(styles.tile, tile.wide && styles.wide)}>
-                <span className={styles.chip} aria-hidden="true">
-                  <Icon size={24} strokeWidth={1.75} />
-                </span>
-                <h3 className={styles.tileTitle}>{tile.name}</h3>
-                <p className={styles.desc}>{tile.description}</p>
-              </article>
+              <Reveal
+                as="article"
+                key={tile.id}
+                variant="rise"
+                delay={(index % 4) * 120}
+                className={cx(styles.cell, tile.wide && styles.wideCell)}
+              >
+                <div className={styles.tile}>
+                  <span className={styles.chip} aria-hidden="true">
+                    <Icon size={24} strokeWidth={1.75} />
+                  </span>
+                  <h3 className={styles.tileTitle}>{tile.name}</h3>
+                  <p className={styles.desc}>{tile.description}</p>
+                </div>
+              </Reveal>
             );
           })}
 
-          <article className={cx(styles.tile, styles.emergency)}>
-            <div className={styles.emergencyMain}>
-              <span className={cx(styles.chip, styles.emergencyChip)} aria-hidden="true">
-                <Ambulance size={24} strokeWidth={1.75} />
-              </span>
-              <div>
-                <h3 className={styles.tileTitle}>{site.services.emergencyName}</h3>
-                <p className={styles.desc}>{site.services.emergencyDescription}</p>
+          <Reveal as="article" variant="zoom" delay={120} className={styles.emergencyCell}>
+            <div className={cx(styles.tile, styles.emergency)}>
+              <div className={styles.emergencyMain}>
+                <span className={cx(styles.chip, styles.emergencyChip)} aria-hidden="true">
+                  <Ambulance size={24} strokeWidth={1.75} />
+                </span>
+                <div>
+                  <h3 className={styles.tileTitle}>{site.services.emergencyName}</h3>
+                  <p className={styles.desc}>{site.services.emergencyDescription}</p>
+                </div>
+              </div>
+              <div className={styles.emergencyPhones}>
+                {site.phones.map((phone) => (
+                  <PhoneLink key={phone.id} phone={phone} location="services-emergency" />
+                ))}
               </div>
             </div>
-            <div className={styles.emergencyPhones}>
-              {site.phones.map((phone) => (
-                <PhoneLink key={phone.id} phone={phone} location="services-emergency" />
-              ))}
-            </div>
-          </article>
+          </Reveal>
         </div>
       </div>
     </Section>
