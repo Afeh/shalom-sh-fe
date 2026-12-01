@@ -75,6 +75,11 @@
   line-height: 1.15;
 }
 
+.tile > .tileTitle,
+.tile > .desc {
+  grid-column: 2;
+}
+
 .desc {
   color: var(--muted);
   font-size: 1rem;
