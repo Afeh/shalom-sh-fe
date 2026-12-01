@@ -177,3 +177,20 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Keep off-screen reveal animations (e.g. slide-in from the right) from
+ * widening the page on mobile. Clipping on the app root works where clipping
+ * on <body> alone is ignored, and `clip` keeps the sticky header working.
+ */
+html,
+#root {
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  main,
+  footer {
+    overflow-x: hidden;
+  }
+}
