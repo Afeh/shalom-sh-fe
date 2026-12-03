@@ -15,11 +15,6 @@ type PhotoProps = {
   className?: string;
 };
 
-/**
- * Renders a real photo when one is supplied. Until the client sends their own
- * photography, it renders a neutral Mist placeholder naming the missing shot,
- * which is also listed in CONFIRM.md.
- */
 export function Photo({
   alt,
   description,
@@ -62,7 +57,6 @@ export function Photo({
       width={width}
       height={height}
       loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
     />
   );

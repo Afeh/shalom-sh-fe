@@ -53,8 +53,9 @@ export function Neurosurgery({ onRequestConsultation }: NeurosurgeryProps) {
                   shape="rect"
                   width={1200}
                   height={800}
-                  alt="The operating theatre and surgical microscope"
+                  alt="The interior of Shalom Specialist Hospital"
                   description={site.neurosurgery.photoDescription}
+                  src="/assets/hospital-inside.jpg"
                 />
               </Reveal>
 

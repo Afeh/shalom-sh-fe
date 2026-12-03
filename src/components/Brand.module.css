@@ -6,40 +6,22 @@
   text-decoration: none;
 }
 
-.roundel {
-  display: grid;
-  place-items: center;
+.logo {
+  display: block;
   flex: none;
-  border: 2px solid var(--navy);
-  border-radius: 50%;
-  color: var(--navy);
-}
-
-.header .roundel {
   width: 44px;
-  height: 44px;
+  height: 51px;
+  object-fit: contain;
 }
 
-.footer .roundel {
+.header .logo {
+  width: 44px;
+  height: 51px;
+}
+
+.footer .logo {
   width: 72px;
-  height: 72px;
-  border-color: var(--white);
-  color: var(--white);
-}
-
-.initials {
-  font-family: var(--font-display);
-  font-stretch: 80%;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-
-.header .initials {
-  font-size: 0.6875rem;
-}
-
-.footer .initials {
-  font-size: 1.0625rem;
+  height: 84px;
 }
 
 .wordmark {
@@ -85,7 +67,6 @@
   }
 }
 
-.light .roundel,
 .light .wordmark {
   color: var(--white);
 }

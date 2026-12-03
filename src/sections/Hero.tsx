@@ -68,6 +68,7 @@ export function Hero() {
                 height={520}
                 alt="The hospital building and entrance on Bodija-Ashi Road"
                 description={site.hero.photoDescription}
+                src="/assets/hospital-outside.jpg"
                 priority
               />
             </div>
