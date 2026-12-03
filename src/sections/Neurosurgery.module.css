@@ -37,6 +37,10 @@
   line-height: 1.6;
 }
 
+.heading {
+  color: var(--white);
+}
+
 .facts {
   display: grid;
   gap: 24px;

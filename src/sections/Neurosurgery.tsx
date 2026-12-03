@@ -19,7 +19,7 @@ export function Neurosurgery({ onRequestConsultation }: NeurosurgeryProps) {
           <div className={styles.inner}>
             <div>
               <Reveal>
-                <SectionHeading level={2} id="neurosurgery-title">
+                <SectionHeading level={2} id="neurosurgery-title" className={styles.heading}>
                   {site.neurosurgery.heading}
                 </SectionHeading>
                 <p className={styles.body}>{site.neurosurgery.body}</p>
