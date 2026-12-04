@@ -16,14 +16,16 @@ type BrandProps = {
 export function Brand({ variant = 'header', tone = 'navy', className }: BrandProps) {
   return (
     <span className={cx(styles.brand, styles[variant], tone === 'white' && styles.light, className)}>
-      <img
-        className={styles.logo}
-        src="/assets/shalom-logo.png"
-        alt=""
-        width={512}
-        height={597}
-        aria-hidden="true"
-      />
+      <span className={styles.logoBadge}>
+        <img
+          className={styles.logo}
+          src="/assets/shalom-logo.png"
+          alt=""
+          width={512}
+          height={597}
+          aria-hidden="true"
+        />
+      </span>
       <span className={styles.wordmark}>
         <span className={styles.full}>
           Shalom Specialist Hospital

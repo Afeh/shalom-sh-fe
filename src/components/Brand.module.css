@@ -14,14 +14,27 @@
   object-fit: contain;
 }
 
+.logoBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
 .header .logo {
   width: 44px;
   height: 51px;
 }
 
+.footer .logoBadge {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
 .footer .logo {
-  width: 72px;
-  height: 84px;
+  width: 60px;
+  height: 70px;
 }
 
 .wordmark {
