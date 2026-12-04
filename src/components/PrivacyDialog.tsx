@@ -37,7 +37,7 @@ export function PrivacyDialog({ open, onClose }: PrivacyDialogProps) {
         if (event.target === dialogRef.current) dialogRef.current?.close();
       }}
     >
-      <div className={styles.inner}>
+      <div className={styles.content}>
         <h2 id="privacy-title" className={styles.title}>
           {site.privacy.title}
         </h2>
@@ -49,10 +49,9 @@ export function PrivacyDialog({ open, onClose }: PrivacyDialogProps) {
             <p className={styles.sectionBody}>{section.body}</p>
           </div>
         ))}
-
-        <div className={styles.closeRow}>
-          <Button onClick={onClose}>{site.privacy.close}</Button>
-        </div>
+      </div>
+      <div className={styles.closeRow}>
+        <Button onClick={onClose}>{site.privacy.close}</Button>
       </div>
     </dialog>
   );
