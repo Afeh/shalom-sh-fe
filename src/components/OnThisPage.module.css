@@ -1,0 +1,40 @@
+.wrap {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 1200px) {
+  .wrap {
+    display: none;
+  }
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--step-small);
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  border-color: var(--navy);
+}

@@ -1,4 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { cx } from '../lib/cx';
 import styles from './Button.module.css';
 
@@ -8,6 +9,8 @@ type ButtonProps = {
   children: ReactNode;
   variant?: Variant;
   href?: string;
+  /** Client-side route target; takes precedence over href when both are given. */
+  to?: string;
   onClick?: (event: MouseEvent<HTMLElement>) => void;
   type?: 'button' | 'submit';
   disabled?: boolean;
@@ -29,6 +32,7 @@ export function Button({
   children,
   variant = 'primary',
   href,
+  to,
   onClick,
   type = 'button',
   disabled = false,
@@ -51,6 +55,14 @@ export function Button({
       {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
     </>
   );
+
+  if (to) {
+    return (
+      <Link className={classes} to={to} onClick={onClick} aria-label={ariaLabel}>
+        {content}
+      </Link>
+    );
+  }
 
   if (href) {
     return (

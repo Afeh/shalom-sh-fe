@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Phone } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { publishedServices } from '../content/services';
 import { primaryPhone, site } from '../content/site';
 import { track } from '../lib/analytics';
 import { formatLocalPhone, normalizePhone } from '../lib/phone';
@@ -47,10 +49,11 @@ export function AppointmentForm({ preselect, onOpenPrivacy }: AppointmentFormPro
     defaultValues: { ...emptyAppointment },
   });
 
+  const [searchParams] = useSearchParams();
+
   const serviceOptions = useMemo(
     () => [
-      ...site.services.tiles.map((tile) => ({ value: tile.id, label: tile.name })),
-      { value: 'emergency', label: site.services.emergencyName },
+      ...publishedServices.map((service) => ({ value: service.id, label: service.name })),
       { value: 'not-sure', label: formCopy.serviceNotSure },
     ],
     [],
@@ -60,6 +63,15 @@ export function AppointmentForm({ preselect, onOpenPrivacy }: AppointmentFormPro
     if (!preselect) return;
     setValue('service', preselect.service);
   }, [preselect, setValue]);
+
+  // Links from the services page carry ?service=<id>; select it when it matches.
+  const requestedService = searchParams.get('service');
+  useEffect(() => {
+    if (!requestedService) return;
+    if (serviceOptions.some((option) => option.value === requestedService)) {
+      setValue('service', requestedService);
+    }
+  }, [requestedService, serviceOptions, setValue]);
 
   useEffect(() => {
     if (summary.length > 0) summaryRef.current?.focus();

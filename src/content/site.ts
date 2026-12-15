@@ -1,21 +1,3 @@
-export type Service = {
-  id: string;
-  name: string;
-  description: string;
-  featured?: boolean;
-  wide?: boolean;
-  icon:
-    | 'brain'
-    | 'stethoscope'
-    | 'scissors'
-    | 'baby'
-    | 'bone'
-    | 'heartHandshake'
-    | 'flask'
-    | 'microscope'
-    | 'ambulance';
-};
-
 export type Phone = {
   id: 'primary' | 'secondary';
   display: string;
@@ -23,10 +5,9 @@ export type Phone = {
 };
 
 export type Principle = { title: string; body: string };
-export type Commitment = { title: string; body: string };
 export type Step = { title: string; body: string };
 
-export type NavItem = { id: string; label: string };
+export type NavItem = { id: string; label: string; to: string };
 
 export const primaryPhone: Phone = {
   id: 'primary',
@@ -41,10 +22,15 @@ export const secondaryPhone: Phone = {
 };
 
 export const site = {
+  // D1: keep "Center" (the live name) until the CAC certificate is checked.
   name: 'Shalom Specialist Hospital and Neurosurgical Center',
   shortName: 'Shalom Specialist Hospital',
   initials: 'S S H',
   email: 'shalomspecialisthospital@gmail.com',
+
+  // D3: switch to https://shalomhospitals.com only after it points to the Vercel project.
+  url: 'https://shalomspecialisthospital.vercel.app',
+  tagline: 'Excellence in Care. Compassion in Service. Faith in God.',
 
   phones: [primaryPhone, secondaryPhone] satisfies Phone[],
 
@@ -66,21 +52,18 @@ export const site = {
   social: [] as { label: string; href: string }[],
 
   nav: [
-    { id: 'services', label: 'Services' },
-    { id: 'neurosurgery', label: 'Brain and spine' },
-    { id: 'approach', label: 'How we work' },
-    { id: 'outreach', label: 'Outreach' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'about', label: 'About', to: '/about' },
+    { id: 'services', label: 'Services', to: '/services' },
+    { id: 'founder', label: 'Our founder', to: '/founder' },
+    { id: 'contact', label: 'Contact', to: '/#contact' },
   ] satisfies NavItem[],
 
-  spine: [
-    { id: 'top', label: 'Home' },
-    { id: 'services', label: 'Services' },
-    { id: 'neurosurgery', label: 'Brain and spine' },
-    { id: 'approach', label: 'How we work' },
-    { id: 'outreach', label: 'Outreach' },
-    { id: 'contact', label: 'Contact' },
-  ] satisfies NavItem[],
+  // D12: add numbers here once supplied; rows without a value are hidden.
+  registrations: [
+    { label: 'CAC registration', value: '' },
+    { label: 'Oyo State health ministry facility registration', value: '' },
+    { label: 'MDCN facility registration', value: '' },
+  ] as { label: string; value: string }[],
 
   hero: {
     h1: 'Specialist hospital care in Ibadan, including brain and spine surgery',
@@ -99,64 +82,15 @@ export const site = {
 
   services: {
     heading: 'Our services',
-    intro: 'Eight specialties and 24-hour emergency care, all in one hospital in Ibadan.',
+    intro: 'Specialist and general care, with emergency services open 24 hours a day.',
     featureLink: 'See brain and spine care',
     emergencyName: '24-hour emergency services',
     emergencyDescription: 'Urgent care at any hour. Call ahead if you can.',
-    tiles: [
-      {
-        id: 'neurosurgical',
-        name: 'Neurosurgical (Brain & Spine)',
-        description: 'Surgery and specialist care for conditions of the brain, spine and nerves.',
-        featured: true,
-        icon: 'brain',
-      },
-      {
-        id: 'general-medicine',
-        name: 'General medicine',
-        description: 'Diagnosis and treatment of adult illnesses, with follow-up care.',
-        icon: 'stethoscope',
-      },
-      {
-        id: 'general-surgery',
-        name: 'General surgery',
-        description: 'Planned and emergency operations by our surgical team.',
-        icon: 'scissors',
-      },
-      {
-        id: 'paediatric-surgery',
-        name: 'Paediatric surgery',
-        description: 'Surgical care for babies and children.',
-        icon: 'baby',
-      },
-      {
-        id: 'orthopaedic-surgery',
-        name: 'Orthopaedic surgery',
-        description: 'Treatment for bone, joint and fracture problems.',
-        icon: 'bone',
-      },
-      {
-        id: 'antenatal-childcare',
-        name: 'Antenatal and childcare',
-        description: 'Care for mothers during pregnancy and for children after birth.',
-        wide: true,
-        icon: 'heartHandshake',
-      },
-      {
-        id: 'laboratory',
-        name: 'Laboratory services',
-        description: "Tests and diagnostics that support your doctor's decisions.",
-        wide: true,
-        icon: 'flask',
-      },
-      {
-        id: 'minimally-invasive',
-        name: 'Minimally invasive surgery',
-        description: 'Operations through small cuts where suitable, which can mean a shorter recovery.',
-        wide: true,
-        icon: 'microscope',
-      },
-    ] satisfies Service[],
+  },
+
+  pillars: {
+    heading: 'What we hold ourselves to',
+    intro: 'Our care rests on six principles.',
   },
 
   neurosurgery: {
@@ -193,69 +127,6 @@ export const site = {
     ] satisfies Step[],
     cta: 'Request a neurosurgery consultation',
     photoDescription: 'Operating theatre prepared for neurosurgery',
-  },
-
-  commitments: {
-    heading: 'What we hold ourselves to',
-    intro: 'We organize our work around six commitments.',
-    items: [
-      {
-        title: 'Efficiency',
-        body: 'We use your time and our resources well, from the front desk to the theatre.',
-      },
-      {
-        title: 'Effectiveness',
-        body: 'Treatment is chosen for results that matter to your health.',
-      },
-      {
-        title: 'Expertise',
-        body: 'Specialists lead care in their own field.',
-      },
-      {
-        title: 'Empathy',
-        body: 'We listen first and explain in plain language.',
-      },
-      {
-        title: "Patient's satisfaction",
-        body: 'We ask how we did and act on the answers.',
-      },
-      {
-        title: 'Clinical competence',
-        body: 'Our clinicians keep their skills current and work to recognized standards.',
-      },
-    ] satisfies Commitment[],
-  },
-
-  approach: {
-    heading: 'How we work',
-    principles: [
-      {
-        title: 'Patient-centered care',
-        body: 'Empathy, respect and personal attention are part of every service.',
-      },
-      {
-        title: 'Research and innovation',
-        body: 'We take part in research and adopt better methods so treatment and outcomes keep improving.',
-      },
-      {
-        title: 'Community outreach and education',
-        body: 'We run community health programs, prevention work and awareness campaigns.',
-      },
-      {
-        title: 'Partnerships',
-        body: 'We work with other hospitals, professionals and organizations to make care better and easier to reach.',
-      },
-      {
-        title: 'Ethical and transparent practice',
-        body: 'We act with integrity in everything we do, so you can trust the care you receive.',
-      },
-    ] satisfies Principle[],
-    visionLabel: 'Our vision',
-    vision:
-      'Our vision is to provide comprehensive and compassionate healthcare, setting the standard for innovation, patient-centered care, and medical excellence in the field.',
-    missionLabel: 'Our mission',
-    mission:
-      'Our mission is to deliver exceptional and specialized healthcare services through a multidisciplinary approach, focusing on neurosurgery, general and pediatric surgery, obstetrics and gynecology, and laboratory diagnostics.',
   },
 
   outreach: {
@@ -325,6 +196,9 @@ export const site = {
     privacy: 'Privacy notice',
     disclaimer: 'Information on this website does not replace advice from a doctor.',
     navLabel: 'Footer',
+    hospitalHeading: 'Hospital',
+    contactHeading: 'Contact',
+    registrationsHeading: 'Registrations',
   },
 
   privacy: {

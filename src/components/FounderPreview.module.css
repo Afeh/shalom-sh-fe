@@ -1,0 +1,93 @@
+.grid {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+.portrait {
+  width: 100%;
+  /* The supplied portrait is only 218×238, so it is never shown larger than 200px (D5). */
+  max-width: 200px;
+}
+
+.heading {
+  font-size: var(--step-h3);
+  font-stretch: 90%;
+  color: var(--muted);
+}
+
+.name {
+  margin-top: 12px;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-stretch: 85%;
+  line-height: 1.08;
+}
+
+.title {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.credentials {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.summary {
+  margin-top: 20px;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.glanceHeading {
+  margin-top: 28px;
+  font-size: 1.125rem;
+  font-stretch: 90%;
+}
+
+.glanceList {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.glanceItem {
+  position: relative;
+  padding-left: 20px;
+  max-width: 56ch;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.glanceItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}

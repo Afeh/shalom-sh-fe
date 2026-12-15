@@ -1,0 +1,7 @@
+.intro {
+  margin-top: 16px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}

@@ -1,19 +1,18 @@
 import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { site } from '../content/site';
-import { scrollToSection } from '../lib/scroll';
 import { PhoneLink } from './PhoneLink';
 import styles from './MobileMenu.module.css';
 
 type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
-  activeId: string;
 };
 
-export function MobileMenu({ open, onClose, activeId }: MobileMenuProps) {
+export function MobileMenu({ open, onClose }: MobileMenuProps) {
+  const location = useLocation();
   const sheetRef = useRef<HTMLDivElement>(null);
-  const pendingTarget = useRef<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -56,23 +55,11 @@ export function MobileMenu({ open, onClose, activeId }: MobileMenuProps) {
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
-      if (pendingTarget.current === null) previous?.focus();
+      previous?.focus();
     };
   }, [open, onClose]);
 
-  useEffect(() => {
-    if (open || pendingTarget.current === null) return;
-    const target = pendingTarget.current;
-    pendingTarget.current = null;
-    scrollToSection(target);
-  }, [open]);
-
   if (!open) return null;
-
-  const goTo = (id: string) => {
-    pendingTarget.current = id;
-    onClose();
-  };
 
   return (
     <div
@@ -93,21 +80,21 @@ export function MobileMenu({ open, onClose, activeId }: MobileMenuProps) {
 
       <nav aria-label="Main">
         <ul className={styles.list}>
-          {site.nav.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={styles.link}
-                aria-current={activeId === item.id ? 'location' : undefined}
-                onClick={(event) => {
-                  event.preventDefault();
-                  goTo(item.id);
-                }}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {site.nav.map((item) => {
+            const current = item.to === '/#contact' ? location.pathname === '/' : location.pathname === item.to;
+            return (
+              <li key={item.id}>
+                <Link
+                  to={item.to}
+                  className={styles.link}
+                  aria-current={current ? 'page' : undefined}
+                  onClick={onClose}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 

@@ -13,6 +13,12 @@ if (!window.matchMedia) {
   })) as unknown as typeof window.matchMedia;
 }
 
+window.scrollTo = () => undefined;
+
+if (typeof Element !== 'undefined') {
+  Element.prototype.scrollIntoView = () => undefined;
+}
+
 if (typeof window.IntersectionObserver === 'undefined') {
   class MockIntersectionObserver {
     root = null;

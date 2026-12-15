@@ -1,11 +1,13 @@
 import type { CSSProperties, MouseEvent } from 'react';
-import { site } from '../content/site';
 import { cx } from '../lib/cx';
 import { scrollToSection } from '../lib/scroll';
 import styles from './SpineNav.module.css';
 
+type SpineSection = { id: string; label: string };
+
 type SpineNavProps = {
   activeId: string;
+  sections: readonly SpineSection[];
   variant?: 'rail' | 'bar';
 };
 
@@ -26,16 +28,16 @@ function handleClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
 /**
  * One column of six vertebrae, one per page section: a navigator and a scroll
  * progress indicator. Above 1200px it is a fixed rail; below that it becomes a
- * segmented bar under the sticky header.
+ * segmented bar under the sticky header. Each page passes its own six sections.
  */
-export function SpineNav({ activeId, variant = 'rail' }: SpineNavProps) {
-  const activeIndex = site.spine.findIndex((section) => section.id === activeId);
+export function SpineNav({ activeId, sections, variant = 'rail' }: SpineNavProps) {
+  const activeIndex = sections.findIndex((section) => section.id === activeId);
 
   if (variant === 'bar') {
     return (
       <nav aria-label="Page sections" className={styles.bar}>
         <ol className={styles.barList}>
-          {site.spine.map((section, index) => {
+          {sections.map((section, index) => {
             const state = stateFor(index, activeIndex);
             const isCurrent = state === 'current';
 
@@ -65,7 +67,7 @@ export function SpineNav({ activeId, variant = 'rail' }: SpineNavProps) {
   return (
     <nav aria-label="Page sections" className={styles.rail}>
       <ol className={styles.list}>
-        {site.spine.map((section, index) => {
+        {sections.map((section, index) => {
           const state = stateFor(index, activeIndex);
           const width = WIDTHS[index] ?? 40;
           const isCurrent = state === 'current';

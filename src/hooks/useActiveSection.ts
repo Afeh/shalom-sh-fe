@@ -3,12 +3,15 @@ import { useEffect, useState } from 'react';
 /**
  * Tracks which of the given sections is in the middle band of the viewport.
  * The band is a thin strip (40% from the top, 50% from the bottom), so the
- * current section changes as the reader crosses it.
+ * current section changes as the reader crosses it. When the section list
+ * changes (on route change) the first section becomes active.
  */
 export function useActiveSection(ids: readonly string[]): string {
   const [activeId, setActiveId] = useState(ids[0] ?? '');
 
   useEffect(() => {
+    setActiveId((current) => (ids.includes(current) ? current : (ids[0] ?? '')));
+
     if (typeof IntersectionObserver === 'undefined') return;
 
     const visible = new Set<string>();

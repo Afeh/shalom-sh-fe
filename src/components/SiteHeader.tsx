@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, Phone } from 'lucide-react';
 import { primaryPhone, site } from '../content/site';
+import type { SpineSection } from '../content/pages';
 import { useDisclosure } from '../hooks/useDisclosure';
 import { track } from '../lib/analytics';
 import { cx } from '../lib/cx';
-import { scrollToSection } from '../lib/scroll';
 import { Brand } from './Brand';
 import { Button } from './Button';
 import { MobileMenu } from './MobileMenu';
@@ -13,9 +14,11 @@ import styles from './SiteHeader.module.css';
 
 type SiteHeaderProps = {
   activeId: string;
+  sections: readonly SpineSection[];
 };
 
-export function SiteHeader({ activeId }: SiteHeaderProps) {
+export function SiteHeader({ activeId, sections }: SiteHeaderProps) {
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const menu = useDisclosure();
 
@@ -26,36 +29,40 @@ export function SiteHeader({ activeId }: SiteHeaderProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const isCurrent = (to: string) => {
+    if (to === '/#contact') return location.pathname === '/' && activeId === 'contact';
+    return location.pathname === to;
+  };
+
   return (
     <>
       <header className={cx(styles.header, scrolled && styles.scrolled)}>
         <div className={cx('container', styles.inner)}>
-          <a
+          <Link
             className={styles.brandLink}
-            href="#top"
-            aria-label={`${site.name}, back to top`}
+            to="/"
+            aria-label={`${site.name}, home`}
             onClick={(event) => {
+              if (location.pathname !== '/') return;
               event.preventDefault();
-              scrollToSection('top');
+              const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
             }}
           >
             <Brand />
-          </a>
+          </Link>
 
           <nav aria-label="Main" className={styles.nav}>
             <ul className={styles.navList}>
               {site.nav.map((item) => (
                 <li key={item.id}>
-                  <a
+                  <Link
                     className={styles.navLink}
-                    href={`#${item.id}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      scrollToSection(item.id);
-                    }}
+                    to={item.to}
+                    aria-current={isCurrent(item.to) ? 'page' : undefined}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -84,10 +91,10 @@ export function SiteHeader({ activeId }: SiteHeaderProps) {
           </div>
         </div>
 
-        <SpineNav activeId={activeId} variant="bar" />
+        {sections.length > 0 ? <SpineNav activeId={activeId} sections={sections} variant="bar" /> : null}
       </header>
 
-      <MobileMenu open={menu.open} onClose={menu.closeDisclosure} activeId={activeId} />
+      <MobileMenu open={menu.open} onClose={menu.closeDisclosure} />
     </>
   );
 }

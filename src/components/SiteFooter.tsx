@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom';
+import { footerNav } from '../content/pages';
 import { site } from '../content/site';
 import { track } from '../lib/analytics';
 import { cx } from '../lib/cx';
-import { scrollToSection } from '../lib/scroll';
 import { Brand } from './Brand';
 import { OutlinedCross } from './OutlinedCross';
 import styles from './SiteFooter.module.css';
@@ -12,6 +13,7 @@ type SiteFooterProps = {
 
 export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
   const year = new Date().getFullYear();
+  const registrations = site.registrations.filter((entry) => entry.value.trim() !== '');
 
   return (
     <footer className={cx(styles.footer, 'on-navy')}>
@@ -21,6 +23,7 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
         <div className={styles.top}>
           <div className={styles.brandBlock}>
             <Brand variant="footer" tone="white" />
+            <p className={styles.tagline}>{site.tagline}</p>
             <div className={styles.contact}>
               <p>{site.address.full}</p>
               {site.phones.map((phone) => (
@@ -36,23 +39,32 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
             </div>
           </div>
 
-          <nav aria-label={site.footer.navLabel}>
-            <ul className={styles.navList}>
-              {site.nav.map((item) => (
-                <li key={item.id}>
-                  <a
-                    className={styles.navLink}
-                    href={`#${item.id}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      scrollToSection(item.id);
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label={site.footer.navLabel} className={styles.groups}>
+            <div className={styles.group}>
+              <p className={styles.groupHeading}>{site.footer.hospitalHeading}</p>
+              <ul className={styles.navList}>
+                {footerNav.map((item) => (
+                  <li key={item.id}>
+                    <Link className={styles.navLink} to={item.to}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {registrations.length > 0 ? (
+              <div className={styles.group}>
+                <p className={styles.groupHeading}>{site.footer.registrationsHeading}</p>
+                <ul className={styles.navList}>
+                  {registrations.map((entry) => (
+                    <li key={entry.label} className={styles.registration}>
+                      {entry.label}: {entry.value}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </nav>
         </div>
 

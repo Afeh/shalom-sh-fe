@@ -1,37 +1,41 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { MobileActionBar } from './components/MobileActionBar';
 import { PrivacyDialog } from './components/PrivacyDialog';
+import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
-import { site } from './content/site';
+import { SpineNav } from './components/SpineNav';
+import { pageForPath } from './content/pages';
 import { useActiveSection } from './hooks/useActiveSection';
+import { usePageMeta } from './hooks/usePageMeta';
 import { track } from './lib/analytics';
 import { scrollToSection } from './lib/scroll';
-import { Approach } from './sections/Approach';
-import { Commitments } from './sections/Commitments';
-import { Contact } from './sections/Contact';
-import { EmergencyStrip } from './sections/EmergencyStrip';
-import { Hero } from './sections/Hero';
-import { Neurosurgery } from './sections/Neurosurgery';
-import { Outreach } from './sections/Outreach';
-import { Services } from './sections/Services';
-
-const SPINE_IDS = site.spine.map((section) => section.id);
+import { About } from './pages/About';
+import { Founder } from './pages/Founder';
+import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
+import { ServicesPage } from './pages/Services';
 
 export default function App() {
-  const activeId = useActiveSection(SPINE_IDS);
+  const location = useLocation();
+  const { spine } = pageForPath(location.pathname);
+  const spineIds = useMemo(() => spine.map((section) => section.id), [spine]);
+  const activeId = useActiveSection(spineIds);
   const [preselect, setPreselect] = useState<{ service: string; nonce: number } | undefined>(
     undefined,
   );
   const [privacyOpen, setPrivacyOpen] = useState(false);
+
+  usePageMeta(location.pathname);
 
   const openPrivacy = useCallback(() => setPrivacyOpen(true), []);
   const closePrivacy = useCallback(() => setPrivacyOpen(false), []);
 
   const requestConsultation = useCallback(() => {
     setPreselect((current) => ({
-      service: 'neurosurgical',
+      service: 'neurosurgery',
       nonce: (current?.nonce ?? 0) + 1,
     }));
     scrollToSection('appointment');
@@ -44,22 +48,32 @@ export default function App() {
   return (
     <>
       <ScrollProgress />
+      <RouteAnnouncer />
 
       <a className="skip-link" href="#main">
         Skip to content
       </a>
 
-      <SiteHeader activeId={activeId} />
+      <SiteHeader activeId={activeId} sections={spine} />
+      {spine.length > 0 ? <SpineNav activeId={activeId} sections={spine} variant="rail" /> : null}
 
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <EmergencyStrip />
-        <Services />
-        <Neurosurgery onRequestConsultation={requestConsultation} />
-        <Commitments />
-        <Approach />
-        <Outreach />
-        <Contact preselect={preselect} onOpenPrivacy={openPrivacy} />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                preselect={preselect}
+                onOpenPrivacy={openPrivacy}
+                onRequestConsultation={requestConsultation}
+              />
+            }
+          />
+          <Route path="/about" element={<About />} />
+          <Route path="/founder" element={<Founder />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
 
       <SiteFooter onOpenPrivacy={openPrivacy} />
